@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Embarazo 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe4f3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #e91e63;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f8e1f0 0%, #fce4ec 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #c2185b;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e91e63;
+        }
+
+        .info-unit {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .progress-bar {
+            background: white;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #e91e63 0%, #f48fb1 100%);
+            height: 100%;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            transition: width 0.5s ease;
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3d9 100%);
+            border-left: 4px solid #ffa726;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .message-card h3 {
+            color: #f57c00;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .message-text {
+            color: #555;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .reminder {
+            background: linear-gradient(135deg, #e3f2fd 0%, #d1e7ff 100%);
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .reminder-icon {
+            font-size: 30px;
+        }
+
+        .reminder-text {
+            flex: 1;
+        }
+
+        .reminder-title {
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 5px;
+        }
+
+        .reminder-detail {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .baby-size {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .baby-emoji {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .baby-text {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .setup-section {
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .setup-section h3 {
+            color: #f57c00;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #e91e63;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e91e63 0%, #f48fb1 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💕 Mi Embarazo 💕</h1>
+        <p class="subtitle">Siguiendo cada momento contigo</p>
+
+        <div id="setupSection" class="setup-section">
+            <h3>⚙️ Configuración Inicial</h3>
+            <label>Fecha de última menstruación (FUM):</label>
+            <input type="date" id="fumDate" />
+            
+            <label>Tus mensajes diarios (uno por línea):</label>
+            <textarea id="dailyMessages" placeholder="Escribe mensajes especiales para ella, uno en cada línea. Ejemplo:
+¡Buenos días mi amor! Hoy es un día especial para ustedes dos 💕
+Recuerda descansar y cuidarte mucho
+Eres la mujer más fuerte y hermosa del mundo
+Cada día estás más cerca de conocer a nuestro bebé"></textarea>
+            
+            <button onclick="saveSettings()">💾 Guardar Configuración</button>
+        </div>
+
+        <div id="trackingSection" class="hidden">
+            <div class="card">
+                <h2>📅 Progreso del Embarazo</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Semana</div>
+                        <div class="info-value" id="weekNumber">0</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Día</div>
+                        <div class="info-value" id="dayNumber">0</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Mes</div>
+                        <div class="info-value" id="monthNumber">0</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Trimestre</div>
+                        <div class="info-value" id="trimester">0</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0%</div>
+                </div>
+            </div>
+
+            <div class="message-card">
+                <h3>💌 Mensaje de Hoy</h3>
+                <p class="message-text" id="dailyMessage">Cargando mensaje...</p>
+            </div>
+
+            <div class="card">
+                <h2>👶 Tamaño del Bebé</h2>
+                <div class="baby-size">
+                    <div class="baby-emoji" id="babyEmoji">👶</div>
+                    <p class="baby-text" id="babySize">Tu bebé está creciendo</p>
+                </div>
+            </div>
+
+            <div class="reminder">
+                <div class="reminder-icon">💊</div>
+                <div class="reminder-text">
+                    <div class="reminder-title">Recordatorio Diario</div>
+                    <div class="reminder-detail">No olvides tomar tu ácido fólico hoy</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📊 Información General</h2>
+                <p style="color: #666; line-height: 1.6; font-size: 14px;">
+                    <strong>Fecha probable de parto:</strong> <span id="dueDate"></span><br>
+                    <strong>Días transcurridos:</strong> <span id="daysElapsed"></span><br>
+                    <strong>Días restantes:</strong> <span id="daysRemaining"></span>
+                </p>
+            </div>
+
+            <button onclick="editSettings()" style="background: linear-gradient(135deg, #ff9800 0%, #ffa726 100%); margin-top: 20px;">
+                ⚙️ Editar Configuración
+            </button>
+        </div>
+
+        <div class="footer">
+            Hecho con amor para ti 💕
+        </div>
+    </div>
+
+    <script>
+        const babySizes = [
+            { week: 4, emoji: '•', size: 'Como una semilla de amapola' },
+            { week: 5, emoji: '🌱', size: 'Como una semilla de sésamo' },
+            { week: 6, emoji: '🫘', size: 'Como un guisante' },
+            { week: 7, emoji: '🫐', size: 'Como un arándano' },
+            { week: 8, emoji: '🫘', size: 'Como un frijol' },
+            { week: 9, emoji: '🍇', size: 'Como una uva' },
+            { week: 10, emoji: '🫒', size: 'Como una aceituna' },
+            { week: 11, emoji: '🍓', size: 'Como una fresa' },
+            { week: 12, emoji: '🥝', size: 'Como un kiwi' },
+            { week: 13, emoji: '🍋', size: 'Como un limón' },
+            { week: 14, emoji: '🍑', size: 'Como un durazno' },
+            { week: 15, emoji: '🍎', size: 'Como una manzana' },
+            { week: 16, emoji: '🥑', size: 'Como un aguacate' },
+            { week: 17, emoji: '🍐', size: 'Como una pera' },
+            { week: 18, emoji: '🥒', size: 'Como un pepino' },
+            { week: 19, emoji: '🍅', size: 'Como un tomate grande' },
+            { week: 20, emoji: '🍌', size: 'Como una banana' },
+            { week: 21, emoji: '🥕', size: 'Como una zanahoria' },
+            { week: 22, emoji: '🌽', size: 'Como una mazorca de maíz' },
+            { week: 23, emoji: '🥭', size: 'Como un mango' },
+            { week: 24, emoji: '🌽', size: 'Como un elote grande' },
+            { week: 25, emoji: '🥬', size: 'Como una coliflor' },
+            { week: 26, emoji: '🥬', size: 'Como un repollo' },
+            { week: 27, emoji: '🥥', size: 'Como un coco' },
+            { week: 28, emoji: '🍆', size: 'Como una berenjena' },
+            { week: 29, emoji: '🎃', size: 'Como una calabaza pequeña' },
+            { week: 30, emoji: '🥥', size: 'Como un coco grande' },
+            { week: 31, emoji: '🥥', size: 'Como un coco grande' },
+            { week: 32, emoji: '🍈', size: 'Como un melón' },
+            { week: 33, emoji: '🍍', size: 'Como una piña' },
+            { week: 34, emoji: '🍈', size: 'Como un melón grande' },
+            { week: 35, emoji: '🎃', size: 'Como una calabaza' },
+            { week: 36, emoji: '🍉', size: 'Como una sandía pequeña' },
+            { week: 37, emoji: '🍉', size: 'Como una sandía' },
+            { week: 38, emoji: '🍉', size: 'Como una sandía grande' },
+            { week: 39, emoji: '🍉', size: 'Como una sandía madura' },
+            { week: 40, emoji: '👶', size: '¡Listo para nacer!' }
+        ];
+
+        function calculatePregnancy() {
+            const fumDateStr = localStorage.getItem('fumDate');
+            if (!fumDateStr) return null;
+
+            const fumDate = new Date(fumDateStr);
+            const today = new Date();
+            const diffTime = today - fumDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            const weeks = Math.floor(diffDays / 7);
+            const days = diffDays % 7;
+            const months = Math.floor(weeks / 4.345);
+            const trimester = weeks <= 13 ? 1 : weeks <= 26 ? 2 : 3;
+            
+            const dueDate = new Date(fumDate);
+            dueDate.setDate(dueDate.getDate() + 280);
+            
+            const daysRemaining = Math.max(0, 280 - diffDays);
+            const progressPercent = Math.min(100, Math.round((diffDays / 280) * 100));
+
+            return {
+                weeks,
+                days,
+                months,
+                trimester,
+                dueDate,
+                daysElapsed: diffDays,
+                daysRemaining,
+                progressPercent
+            };
+        }
+
+        function getBabySize(weeks) {
+            for (let i = babySizes.length - 1; i >= 0; i--) {
+                if (weeks >= babySizes[i].week) {
+                    return babySizes[i];
+                }
+            }
+            return babySizes[0];
+        }
+
+        function getDailyMessage() {
+            const messagesStr = localStorage.getItem('dailyMessages');
+            if (!messagesStr) return 'Hoy es un día especial. ¡Te amo! 💕';
+            
+            const messages = messagesStr.split('\n').filter(m => m.trim());
+            if (messages.length === 0) return 'Hoy es un día especial. ¡Te amo! 💕';
+            
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+            const index = dayOfYear % messages.length;
+            
+            return messages[index];
+        }
+
+        function updateDisplay() {
+            const data = calculatePregnancy();
+            if (!data) return;
+
+            document.getElementById('weekNumber').textContent = data.weeks;
+            document.getElementById('dayNumber').textContent = data.days;
+            document.getElementById('monthNumber').textContent = data.months;
+            document.getElementById('trimester').textContent = data.trimester;
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = data.progressPercent + '%';
+            progressBar.textContent = data.progressPercent + '%';
+            
+            document.getElementById('dueDate').textContent = data.dueDate.toLocaleDateString('es-ES', { 
+                year: 'numeric', month: 'long', day: 'numeric' 
+            });
+            document.getElementById('daysElapsed').textContent = data.daysElapsed;
+            document.getElementById('daysRemaining').textContent = data.daysRemaining;
+            
+            const babyInfo = getBabySize(data.weeks);
+            document.getElementById('babyEmoji').textContent = babyInfo.emoji;
+            document.getElementById('babySize').textContent = babyInfo.size;
+            
+            document.getElementById('dailyMessage').textContent = getDailyMessage();
+        }
+
+        function saveSettings() {
+            const fumDate = document.getElementById('fumDate').value;
+            const messages = document.getElementById('dailyMessages').value;
+            
+            if (!fumDate) {
+                alert('Por favor ingresa la fecha de última menstruación');
+                return;
+            }
+            
+            localStorage.setItem('fumDate', fumDate);
+            localStorage.setItem('dailyMessages', messages);
+            
+            document.getElementById('setupSection').classList.add('hidden');
+            document.getElementById('trackingSection').classList.remove('hidden');
+            
+            updateDisplay();
+        }
+
+        function editSettings() {
+            document.getElementById('setupSection').classList.remove('hidden');
+            document.getElementById('trackingSection').classList.add('hidden');
+            
+            const fumDate = localStorage.getItem('fumDate');
+            const messages = localStorage.getItem('dailyMessages');
+            
+            if (fumDate) document.getElementById('fumDate').value = fumDate;
+            if (messages) document.getElementById('dailyMessages').value = messages;
+        }
+
+        function init() {
+            const fumDate = localStorage.getItem('fumDate');
+            
+            if (fumDate) {
+                document.getElementById('setupSection').classList.add('hidden');
+                document.getElementById('trackingSection').classList.remove('hidden');
+                updateDisplay();
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
